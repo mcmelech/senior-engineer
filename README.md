@@ -18,7 +18,13 @@ git clone https://github.com/mcmelech/senior-engineer ~/.claude/skills/senior-en
 ```
 
 Claude Code picks it up automatically; it triggers on any engineering task, or invoke it with `/senior-engineer`.
-
 ## Agents
 
-The pipeline in `SKILL.md` §5a uses eight subagents in `~/.claude/agents/`: `coder`, `tester`, `security-expert`, `frontend-expert`, `backend-expert`, `performance-expert`, `devops-expert` and `supervisor`. They are not included in this repo; without them the skill still works for the main session, but the review pipeline needs them.
+The pipeline in `SKILL.md` §5a uses eight subagents, included in `agents/`: `coder`, `tester`, `security-expert`, `frontend-expert`, `backend-expert`, `performance-expert`, `devops-expert` and `supervisor`. Install them where Claude Code looks for user agents:
+
+```sh
+mkdir -p ~/.claude/agents
+cp ~/.claude/skills/senior-engineer/agents/*.md ~/.claude/agents/
+```
+
+Each defaults to `model: opus`; change it with `/senior-engineer models` (see `models.md`).
